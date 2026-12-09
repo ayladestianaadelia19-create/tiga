@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Belajar Interaktif PPKn Kelas 10</title>
+  <style>
+    * { 
+      box-sizing: border-box; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff4e50, #f9d423, #24c6dc, #514a9d);
+      background-size: 300% 300%;
+      animation: gradientBG 10s ease infinite;
+      padding: 20px;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Sistem Navigasi Halaman Terpisah */
+    .halaman {
+      width: 100%;
+      max-width: 460px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      animation: muncul 0.4s ease;
+    }
+
+    .halaman.aktif {
+      display: flex;
+    }
+
+    @keyframes muncul {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= SLIDE 1: HALAMAN PEMBUKA (START) ================= */
+    .box-start {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 28px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 18px 35px rgba(0,0,0,0.28);
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dekorasi-atas {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+      padding: 0 10px;
+    }
+
+    .roket-kartun {
+      width: 135px;
+      height: 135px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #dbeafe, #fef3c7, #fce7f3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.15);
+      border: 5px solid white;
+      animation: melayang 2.5s ease-in-out infinite;
+    }
+
+    @keyframes melayang {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    .badge-kelas {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .box-start h1 {
+      color: #1e293b;
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .box-start p {
+      color: #64748b;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .btn-mulai-utama {
+      width: 100%;
+      padding: 16px 24px;
+      border: none;
+      border-radius: 18px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(135deg, #ff512f, #f09819);
+      box-shadow: 0 8px 20px rgba(240, 152, 25, 0.4);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-mulai-utama:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(240, 152, 25, 0.5);
+    }
+
+    .btn-mulai-utama:active {
+      transform: scale(0.97);
+    }
+
+    .dekorasi-bawah {
+      margin-top: 18px;
+      font-size: 1.4rem;
+      letter-spacing: 8px;
+    }
+
+    /* ================= 2. HALAMAN BERANDA (4 PILIHAN) ================= */
+    .box-beranda {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      width: 100%;
+    }
+
+    .ilustrasi-beranda {
+      width: 95px;
+      height: 95px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fee2e2, #fef3c7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.6rem;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border: 4px solid white;
+    }
+
+    .box-beranda h1 {
+      color: #1e293b;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .box-beranda p {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .menu-pilihan {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-menu {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-align: left;
+    }
+
+    .btn-menu:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .btn-menu:active { transform: scale(0.97); }
+    
+    .tag-tahap {
+      background: rgba(255,255,255,0.25);
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-materi { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .btn-flashcard { background: linear-gradient(135deg, #10b981, #047857); }
+    .btn-kuis { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .btn-skor { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+
+    /* ================= HEADER & TOMBOL UMUM ================= */
+    .box-konten {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .header-halaman {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .header-halaman h2 {
+      font-size: 1.2rem;
+      color: #1e293b;
+    }
+
+    .btn-kembali {
+      background: #f1f5f9;
+      color: #334155;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-lanjut {
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    /* ================= HALAMAN MATERI ================= */
+    .banner-materi {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      background: #e2e8f0;
+    }
+
+    .item-materi {
+      padding: 14px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      border-left: 5px solid;
+    }
+
+    .item-materi h3 { font-size: 0.98rem; margin-bottom: 5px; color: #0f172a; }
+    .item-materi p { font-size: 0.88rem; color: #334155; line-height: 1.5; }
+
+    .m-merah { background: #fef2f2; border-color: #ef4444; }
+    .m-kuning { background: #fffbeb; border-color: #f59e0b; }
+    .m-hijau { background: #f0fdf4; border-color: #10b981; }
+    .m-biru { background: #eff6ff; border-color: #3b82f6; }
+    .m-ungu { background: #faf5ff; border-color: #a855f7; }
+
+    /* ================= HALAMAN FLASHCARD 3D BERPUTAR ================= */
+    .judul-fc {
+      color: white;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+      text-align: center;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.25);
+      color: white;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      font-weight: bold;
+    }
+
+    .scene-3d {
+      width: 100%;
+      max-width: 340px;
+      height: 300px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .card-inner.berputar {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 22px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .card-front {
+      background: #ffffff;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    .ikon-kartu {
+      font-size: 3.8rem;
+      margin-bottom: 12px;
+      line-height: 1;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
+    }
+
+    .label-sisi {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    .teks-kartu {
+      font-size: 1.08rem;
+      font-weight: bold;
+      color: #1e293b;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .controls {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .controls button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+
+    .controls button:active { transform: scale(0.95); }
+    .btn-prev { background: #f8fafc; color: #334155; }
+    .btn-next { background: #10b981; color: white; }
+
+    .nav-bawah-fc {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-transparan {
+      background: rgba(255, 255, 255, 0.25);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* ================= HALAMAN LATIHAN SOAL (ABCD) ================= */
+    .info-kuis {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #475569;
+    }
+
+    .teks-soal {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #1e293b;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .daftar-opsi {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-opsi {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border: 2px solid #e2e8f0;
+      background: white;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+
+    .btn-opsi:hover:not(:disabled) {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+
+    .btn-opsi.benar {
+      background: #dcfce7;
+      border-color: #10b981;
+      color: #065f46;
+      font-weight: bold;
+    }
+
+    .btn-opsi.salah {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .feedback-soal {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      text-align: center;
+      display: none;
+    }
+
+    /* ================= HALAMAN REKAP SKOR GURU ================= */
+    .form-siswa {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .form-siswa input {
+      padding: 12px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-siswa input:focus {
+      border-color: #8b5cf6;
+    }
+
+    .kartu-rapor {
+      background: linear-gradient(135deg, #f8fafc, #f3e8ff);
+      border: 2px dashed #a855f7;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .nilai-besar {
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: #6d28d9;
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+
+    .detail-rapor {
+      font-size: 0.9rem;
+      color: #334155;
+      line-height: 1.6;
+      margin-top: 10px;
+      background: white;
+      padding: 12px;
+      border-radius: 12px;
+      text-align: left;
+    }
+
+    .status-lulus {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= SLIDE 1: HALAMAN PEMBUKA (MULAI BELAJAR) ================= -->
+  <div id="halaman-start" class="halaman aktif">
+    <div class="box-start">
+      <div class="dekorasi-atas">
+        <span>✨</span>
+        <span>🌟</span>
+      </div>
+      
+      <div class="roket-kartun">🚀</div>
+      
+      <div class="badge-kelas">🇮🇩 MEDIA INTERAKTIF SMA</div>
+      <h1>Petualangan Belajar PPKn Kelas 10</h1>
+      <p>Siap meluncur menjelajahi materi seru, kartu pintar 3D, dan tantangan kuis? Yuk mulai sekarang!</p>
+
+      <button class="btn-mulai-utama" onclick="bukaHalaman('halaman-beranda')">
+        <span>Mulai Belajar</span>
+        <span>🚀</span>
+      </button>
+
+      <div class="dekorasi-bawah">📚 🎨 🏆 💡</div>
+    </div>
+  </div>
+
+  <!-- ================= SLIDE 2: HALAMAN BERANDA (4 PILIHAN BERTAHAP) ================= -->
+  <div id="halaman-beranda" class="halaman">
+    <div class="box-beranda">
+      <div class="ilustrasi-beranda">🦅</div>
+      <h1>Menu Belajar PPKn</h1>
+      <p>Ikuti langkah belajar bertahap dari Tahap 1 sampai Tahap 4 untuk melihat hasil skormu!</p>
+      
+      <div class="menu-pilihan">
+        <button class="btn-menu btn-materi" onclick="bukaHalaman('halaman-materi')">
+          <span>📖 Baca Materi</span>
+          <span class="tag-tahap">Tahap 1</span>
+        </button>
+
+        <button class="btn-menu btn-flashcard" onclick="bukaHalaman('halaman-flashcard')">
+          <span>🃏 FlashCard 3D</span>
+          <span class="tag-tahap">Tahap 2</span>
+        </button>
+
+        <button class="btn-menu btn-kuis" onclick="mulaiKuis()">
+          <span>📝 Latihan Soal</span>
+          <span class="tag-tahap">Tahap 3</span>
+        </button>
+
+        <button class="btn-menu btn-skor" onclick="bukaHalamanSkor()">
+          <span>🏆 Skor untuk Guru</span>
+          <span class="tag-tahap">Tahap 4</span>
+        </button>
+      </div>
+
+      <button class="btn-kembali" style="margin-top: 16px; width: 100%;" onclick="bukaHalaman('halaman-start')">
+        ⬅ Kembali ke Halaman Awal
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= HALAMAN MATERI (TAHAP 1) ================= -->
+  <div id="halaman-materi" class="halaman">
+    <div class="box-konten">
+      <div class="header-halaman">
+        <h2>📖 Tahap 1: Materi</h2>
+        <button class="btn-kembali" onclick="bukaHalaman('halaman-beranda')">🏠 Menu</button>
+      </div>
+
+      <img 
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_Indonesia.svg/640px-Flag_of_Indonesia.svg.png" 
+        alt="Bendera Merah Putih" 
+        class="banner-materi"
+      >
+
+      <div class="item-materi m-merah">
+        <h3>1. Lahirnya Istilah Pancasila</h3>
+        <p>Istilah <b>Pancasila</b> pertama kali disampaikan oleh <b>Ir. Soekarno</b> dalam pidatonya pada sidang BPUPKI tanggal <b>1 Juni 1945</b> sebagai dasar negara Indonesia merdeka.</p>
+      </div>
+
+      <div class="item-materi m-kuning">
+        <h3>2. Bentuk Negara Indonesia</h3>
+        <p>Berdasarkan <b>Pasal 1 Ayat (1) UUD NRI Tahun 1945</b>, Negara Indonesia ialah Negara Kesatuan yang berbentuk Republik.</p>
+      </div>
+
+      <div class="item-materi m-hijau">
+        <h3>3. Semboyan Bangsa</h3>
+        <p>Pada pita yang dicengkeram oleh Burung Garuda Pancasila tertulis semboyan <b>"Bhinneka Tunggal Ika"</b> yang artinya <i>berbeda-beda tetapi tetap satu jua</i>.</p>
+      </div>
+
+      <div class="item-materi m-biru">
+        <h3>4. Mahkamah Konstitusi (MK)</h3>
+        <p><b>Mahkamah Konstitusi (MK)</b> adalah lembaga negara yang berwenang mengadili pada tingkat pertama dan terakhir untuk menguji undang-undang terhadap UUD 1945.</p>
+      </div>
+
+      <div class="item-materi m-ungu">
+        <h3>5. Unsur Berdirinya Negara</h3>
+        <p>Menurut <b>Konvensi Montevideo (1933)</b>, ada 3 unsur konstitutif (mutlak) berdirinya suatu negara, yaitu: <b>rakyat yang menetap</b>, <b>wilayah tertentu</b>, dan <b>pemerintah yang berdaulat</b>.</p>
+      </div>
+
+      <button class="btn-lanjut" style="background: #10b981;" onclick="bukaHalaman('halaman-flashcard')">
+        Lanjut Tahap 2: FlashCard 3D ➡
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= HALAMAN FLASHCARD 3D (TAHAP 2) ================= -->
+  <div id="halaman-flashcard" class="halaman">
+    <h1 class="judul-fc">🃏 Tahap 2: FlashCard 3D</h1>
+    <div class="badge" id="nomor-kartu">Kartu 1 dari 5</div>
+
+    <div class="scene-3d" onclick="balikKartu()">
+      <div class="card-inner" id="card-inner">
+        <div class="card-face card-front">
+          <div class="ikon-kartu" id="ikon-depan">🏛️</div>
+          <span class="label-sisi" style="background: #e2e8f0; color: #334155;">PERTANYAAN (Klik untuk putar)</span>
+          <div class="teks-kartu" id="teks-tanya">Memuat...</div>
+        </div>
+        <div class="card-face card-back" id="card-back">
+          <div class="ikon-kartu" id="ikon-belakang">🏛️</div>
+          <span class="label-sisi" style="background: #10b981; color: white;">JAWABAN</span>
+          <div class="teks-kartu" id="teks-jawab">Memuat...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-prev" onclick="kartuSebelumnya()">⬅ Sebelumnya</button>
+      <button class="btn-next" onclick="kartuBerikutnya()">Selanjutnya ➡</button>
+    </div>
+
+    <div class="nav-bawah-fc">
+      <button class="btn-transparan" onclick="bukaHalaman('halaman-beranda')">🏠 Menu</button>
+      <button class="btn-transparan" style="background: #f59e0b; border: none;" onclick="mulaiKuis()">Tahap 3: Latihan Soal ➡</button>
+    </div>
+  </div>
+
+  <!-- ================= HALAMAN LATIHAN SOAL ABCD (TAHAP 3) ================= -->
+  <div id="halaman-kuis" class="halaman">
+    <div class="box-konten">
+      <div class="header-halaman">
+        <h2>📝 Tahap 3: Latihan Soal</h2>
+        <button class="btn-kembali" onclick="bukaHalaman('halaman-beranda')">🏠 Menu</button>
+      </div>
+
+      <div class="info-kuis">
+        <span id="nomor-soal">Soal 1 / 5</span>
+        <span id="skor-sementara" style="color: #059669;">Skor: 0</span>
+      </div>
+
+      <div class="teks-soal" id="teks-soal">Memuat pertanyaan...</div>
+
+      <div class="daftar-opsi" id="daftar-opsi"></div>
+
+      <div class="feedback-soal" id="feedback-soal"></div>
+
+      <button class="btn-lanjut" id="btn-soal-berikutnya" style="background: #3b82f6; display: none;" onclick="soalBerikutnya()">
+        Soal Berikutnya ➡
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= HALAMAN SKOR UNTUK GURU (TAHAP 4) ================= -->
+  <div id="halaman-skor" class="halaman">
+    <div class="box-konten">
+      <div class="header-halaman">
+        <h2>🏆 Tahap 4: Laporan Guru</h2>
+        <button class="btn-kembali" onclick="bukaHalaman('halaman-beranda')">🏠 Menu</button>
+      </div>
+
+      <div class="form-siswa">
+        <input type="text" id="input-nama" placeholder="Ketik Nama Lengkap Siswa..." oninput="perbaruiTampilanSkor()">
+        <input type="text" id="input-kelas" placeholder="Ketik Kelas (Contoh: X IPA 1)..." oninput="perbaruiTampilanSkor()">
+      </div>
+
+      <div class="kartu-rapor">
+        <div style="font-size: 0.85rem; font-weight: bold; color: #64748b;">NILAI LATIHAN PPKn</div>
+        <div class="nilai-besar" id="tampilan-nilai">0</div>
+        <div id="badge-status" class="status-lulus" style="background: #fee2e2; color: #991b1b;">Belum Mengerjakan Soal</div>
+
+        <div class="detail-rapor" id="detail-rapor">
+          <b>Nama:</b> -<br>
+          <b>Kelas:</b> -<br>
+          <b>Jawaban Benar:</b> 0 dari 5 soal<br>
+          <b>Waktu Selesai:</b> -
+        </div>
+      </div>
+
+      <button class="btn-lanjut" style="background: #8b5cf6;" onclick="salinLaporan()">
+        📋 Salin Laporan untuk Dikirim ke Guru
+      </button>
+      <button class="btn-lanjut" style="background: #f59e0b; margin-top: 8px;" onclick="mulaiKuis()">
+        🔄 Ulangi Latihan Soal
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ================= NAVIGASI HALAMAN =================
+    function bukaHalaman(idHalaman) {
+      document.querySelectorAll('.halaman').forEach(hal => hal.classList.remove('aktif'));
+      document.getElementById(idHalaman).classList.add('aktif');
+    }
+
+    // ================= LOGIKA FLASHCARD 3D BERPUTAR =================
+    const daftarKartu = [
+      {
+        tanya: "Siapakah tokoh yang pertama kali menyampaikan istilah 'Pancasila' pada sidang BPUPKI tanggal 1 Juni 1945?",
+        jawab: "Ir. Soekarno",
+        warna: "#fee2e2",
+        ikon: "🏛️"
+      },
+      {
+        tanya: "Pasal berapa dalam UUD 1945 yang mengatur tentang bentuk negara Indonesia sebagai negara kesatuan berbentuk republik?",
+        jawab: "Pasal 1 Ayat (1) UUD NRI Tahun 1945",
+        warna: "#fef3c7",
+        ikon: "📜"
+      },
+      {
+        tanya: "Apa semboyan bangsa Indonesia yang tertulis pada pita yang dicengkeram oleh Burung Garuda Pancasila?",
+        jawab: "Bhinneka Tunggal Ika (Berbeda-beda tetapi tetap satu jua)",
+        warna: "#dcfce7",
+        ikon: "🦅"
+      },
+      {
+        tanya: "Lembaga negara yang berwenang menguji undang-undang terhadap Undang-Undang Dasar 1945 adalah?",
+        jawab: "Mahkamah Konstitusi (MK)",
+        warna: "#dbeafe",
+        ikon: "⚖️"
+      },
+      {
+        tanya: "Sebutkan 3 unsur konstitutif (mutlak) berdirinya suatu negara menurut Konvensi Montevideo!",
+        jawab: "1. Rakyat yang menetap\n2. Wilayah tertentu\n3. Pemerintah yang berdaulat",
+        warna: "#f3e8ff",
+        ikon: "🗺️"
+      }
+    ];
+
+    let indeksKartu = 0;
+    let sedangBerputar = false;
+
+    function perbaruiKartu() {
+      const kartu = daftarKartu[indeksKartu];
+      const cardInner = document.getElementById("card-inner");
+      
+      sedangBerputar = false;
+      cardInner.classList.remove("berputar");
+
+      document.getElementById("nomor-kartu").innerText = `Kartu ${indeksKartu + 1} dari ${daftarKartu.length}`;
+      document.getElementById("ikon-depan").innerText = kartu.ikon;
+      document.getElementById("ikon-belakang").innerText = kartu.ikon;
+      document.getElementById("teks-tanya").innerText = kartu.tanya;
+      document.getElementById("teks-jawab").innerText = kartu.jawab;
+      document.getElementById("card-back").style.background = kartu.warna;
+    }
+
+    function balikKartu() {
+      sedangBerputar = !sedangBerputar;
+      const cardInner = document.getElementById("card-inner");
+      if (sedangBerputar) {
+        cardInner.classList.add("berputar");
+      } else {
+        cardInner.classList.remove("berputar");
+      }
+    }
+
+    function kartuBerikutnya() {
+      indeksKartu = (indeksKartu + 1) % daftarKartu.length;
+      perbaruiKartu();
+    }
+
+    function kartuSebelumnya() {
+      indeksKartu = (indeksKartu - 1 + daftarKartu.length) % daftarKartu.length;
+      perbaruiKartu();
+    }
+
+    perbaruiKartu();
+
+    // ================= LOGIKA LATIHAN SOAL (ABCD) =================
+    const bankSoal = [
+      {
+        soal: "1. Tokoh yang pertama kali memperkenalkan istilah 'Pancasila' dalam sidang BPUPKI tanggal 1 Juni 1945 adalah...",
+        opsi: [
+          "A. Drs. Moh. Hatta",
+          "B. Mr. Soepomo",
+          "C. Ir. Soekarno",
+          "D. Mr. Muhammad Yamin"
+        ],
+        kunci: 2
+      },
+      {
+        soal: "2. Bentuk negara Indonesia sebagai negara kesatuan yang berbentuk republik ditegaskan dalam UUD NRI Tahun 1945 pada...",
+        opsi: [
+          "A. Pasal 1 Ayat (1)",
+          "B. Pasal 1 Ayat (2)",
+          "C. Pasal 2 Ayat (1)",
+          "D. Pasal 27 Ayat (1)"
+        ],
+        kunci: 0
+      },
+      {
+        soal: "3. Semboyan 'Bhinneka Tunggal Ika' yang dicengkeram oleh Burung Garuda Pancasila memiliki arti...",
+        opsi: [
+          "A. Bersatu kita teguh bercerai kita runtuh",
+          "B. Berbeda-beda tetapi tetap satu jua",
+          "C. Keadilan sosial bagi seluruh rakyat",
+          "D. Sekali merdeka tetap merdeka"
+        ],
+        kunci: 1
+      },
+      {
+        soal: "4. Lembaga negara yang memiliki kewenangan menguji undang-undang terhadap Undang-Undang Dasar 1945 adalah...",
+        opsi: [
+          "A. Mahkamah Agung (MA)",
+          "B. Komisi Yudisial (KY)",
+          "C. Dewan Perwakilan Rakyat (DPR)",
+          "D. Mahkamah Konstitusi (MK)"
+        ],
+        kunci: 3
+      },
+      {
+        soal: "5. Berikut ini yang BUKAN termasuk unsur konstitutif (mutlak) berdirinya suatu negara menurut Konvensi Montevideo adalah...",
+        opsi: [
+          "A. Rakyat yang menetap",
+          "B. Wilayah tertentu",
+          "C. Pengakuan dari negara lain",
+          "D. Pemerintah yang berdaulat"
+        ],
+        kunci: 2
+      }
+    ];
+
+    let indeksSoal = 0;
+    let jumlahBenar = 0;
+    let skorAkhir = 0;
+    let sudahMengerjakan = false;
+    let waktuSelesai = "-";
+
+    function mulaiKuis() {
+      indeksSoal = 0;
+      jumlahBenar = 0;
+      skorAkhir = 0;
+      bukaHalaman('halaman-kuis');
+      tampilkanSoal();
+    }
+
+    function tampilkanSoal() {
+      const data = bankSoal[indeksSoal];
+      document.getElementById("nomor-soal").innerText = `Soal ${indeksSoal + 1} / ${bankSoal.length}`;
+      document.getElementById("skor-sementara").innerText = `Skor: ${jumlahBenar * 20}`;
+      document.getElementById("teks-soal").innerText = data.soal;
+
+      const wadahOpsi = document.getElementById("daftar-opsi");
+      wadahOpsi.innerHTML = "";
+
+      const feedback = document.getElementById("feedback-soal");
+      feedback.style.display = "none";
+
+      const btnNext = document.getElementById("btn-soal-berikutnya");
+      btnNext.style.display = "none";
+
+      data.opsi.forEach((teksOpsi, idx) => {
+        const tombol = document.createElement("button");
+        tombol.className = "btn-opsi";
+        tombol.innerText = teksOpsi;
+        tombol.onclick = () => pilihJawaban(idx, tombol);
+        wadahOpsi.appendChild(tombol);
+      });
+    }
+
+    function pilihJawaban(pilihanUser, tombolDipilih) {
+      const data = bankSoal[indeksSoal];
+      const semuaTombol = document.querySelectorAll(".btn-opsi");
+      const feedback = document.getElementById("feedback-soal");
+      const btnNext = document.getElementById("btn-soal-berikutnya");
+
+      semuaTombol.forEach(btn => btn.disabled = true);
+
+      if (pilihanUser === data.kunci) {
+        tombolDipilih.classList.add("benar");
+        jumlahBenar++;
+        feedback.style.background = "#dcfce7";
+        feedback.style.color = "#065f46";
+        feedback.innerText = "✅ Tepat sekali! Jawabanmu benar (+20 poin)";
+      } else {
+        tombolDipilih.classList.add("salah");
+        semuaTombol[data.kunci].classList.add("benar");
+        feedback.style.background = "#fee2e2";
+        feedback.style.color = "#991b1b";
+        feedback.innerText = `❌ Kurang tepat! Jawaban benar: ${data.opsi[data.kunci]}`;
+      }
+
+      skorAkhir = jumlahBenar * 20;
+      document.getElementById("skor-sementara").innerText = `Skor: ${skorAkhir}`;
+      feedback.style.display = "block";
+
+      if (indeksSoal < bankSoal.length - 1) {
+        btnNext.innerText = "Soal Berikutnya ➡";
+      } else {
+        btnNext.innerText = "Lihat Skor untuk Guru 🏆";
+      }
+      btnNext.style.display = "block";
+    }
+
+    function soalBerikutnya() {
+      if (indeksSoal < bankSoal.length - 1) {
+        indeksSoal++;
+        tampilkanSoal();
+      } else {
+        sudahMengerjakan = true;
+        const sekarang = new Date();
+        waktuSelesai = sekarang.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + " WITA";
+        bukaHalamanSkor();
+      }
+    }
+
+    // ================= LOGIKA HALAMAN SKOR GURU =================
+    function bukaHalamanSkor() {
+      bukaHalaman('halaman-skor');
+      perbaruiTampilanSkor();
+    }
+
+    function perbaruiTampilanSkor() {
+      const nama = document.getElementById("input-nama").value.trim() || "(Belum diisi)";
+      const kelas = document.getElementById("input-kelas").value.trim() || "(Belum diisi)";
+      const badgeStatus = document.getElementById("badge-status");
+
+      document.getElementById("tampilan-nilai").innerText = skorAkhir;
+
+      if (!sudahMengerjakan) {
+        badgeStatus.innerText = "Belum Menyelesaikan Latihan Soal";
+        badgeStatus.style.background = "#fee2e2";
+        badgeStatus.style.color = "#991b1b";
+      } else if (skorAkhir >= 80) {
+        badgeStatus.innerText = "🌟 SANGAT BAIK (TUNTAS)";
+        badgeStatus.style.background = "#dcfce7";
+        badgeStatus.style.color = "#065f46";
+      } else if (skorAkhir >= 60) {
+        badgeStatus.innerText = "👍 CUKUP BAIK (TUNTAS)";
+        badgeStatus.style.background = "#fef3c7";
+        badgeStatus.style.color = "#92400e";
+      } else {
+        badgeStatus.innerText = "📚 PERLU BELAJAR LAGI";
+        badgeStatus.style.background = "#fee2e2";
+        badgeStatus.style.color = "#991b1b";
+      }
+
+      document.getElementById("detail-rapor").innerHTML = `
+        <b>Nama Siswa:</b> ${nama}<br>
+        <b>Kelas:</b> ${kelas}<br>
+        <b>Jawaban Benar:</b> ${jumlahBenar} dari ${bankSoal.length} soal<br>
+        <b>Nilai Akhir:</b> ${skorAkhir} / 100<br>
+        <b>Waktu Selesai:</b> ${waktuSelesai}
+      `;
+    }
+
+    function salinLaporan() {
+      const nama = document.getElementById("input-nama").value.trim() || "-";
+      const kelas = document.getElementById("input-kelas").value.trim() || "-";
+      
+      const teksLaporan = 
+`📊 *LAPORAN HASIL LATIHAN PPKn KELAS 10*
+- Nama: ${nama}
+- Kelas: ${kelas}
+- Benar: ${jumlahBenar} dari ${bankSoal.length} soal
+- Nilai Akhir: *${skorAkhir}*
+- Waktu: ${waktuSelesai}`;
+
+      navigator.clipboard.writeText(teksLaporan).then(() => {
+        alert("Laporan skor berhasil disalin! Silakan tempel (Paste) di chat WhatsApp/grup kelas untuk dikirim ke guru.");
+      }).catch(() => {
+        alert("Gagal menyalin otomatis. Silakan screenshot halaman skor ini untuk dikirim ke guru.");
+      });
+    }
+  </script>
+</body>
+</html>
